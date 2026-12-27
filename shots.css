@@ -1,0 +1,3 @@
+.shots{display:flex;justify-content:center;gap:10px;margin:16px 0}
+.shots img{width:min(47%,175px);height:auto;aspect-ratio:626/1254;object-fit:contain;border:2px solid #273846;border-radius:9px;box-sizing:border-box}
+article button.coming,article button.coming:hover{width:auto;display:inline-block;background:#e8dfc9;border:1px solid #988d75;border-radius:6px;color:#534d41;font:600 14px system-ui;text-decoration:none;cursor:default;padding:11px 14px}

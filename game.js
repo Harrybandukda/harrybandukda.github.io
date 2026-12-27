@@ -10,7 +10,7 @@ function openPanel(n){
 $('article').onclick=e=>{if(e.target.dataset.page)openPanel(+e.target.dataset.page)};
 $('#exit').onclick=()=>dialog.close();
 const places=[
- [148,148,'HARBOUR',2,'#d44855','#ff7956','#953348'],
+ [148,148,'BRASSBOLT',2,'#d44855','#ff7956','#953348'],
  [300,148,'KOME',0,'#3076a9','#60bbd5','#384a81'],
  [452,148,'FLAVOURLY',3,'#2b9c85','#75d990','#266176'],
  [148,284,'SCHOOL',10,'#a33836','#ed7652','#792f3e'],
@@ -205,7 +205,7 @@ screen.onclick=e=>{if(celebrate)return;let {p,u,v}=hit(e);if(p){if(paused){goal=
 screen.onpointermove=e=>screen.style.cursor=hit(e).p?'pointer':'crosshair';
 function interact(){if(near){goal=near;arrive()}else menu()}
 function menu(){stop();
- $('article').innerHTML='<small>Harbour Town</small><h2>Town guide</h2>'+[[1,'About Harris'],...projects.map((p,i)=>[20+i,p[0]]),[9,'Experience'],[10,'Education'],[11,'Contact'],[2,'Brassbolt Express • in progress'],[3,'Forma • in progress']].map(([n,t])=>'<button data-page="'+n+'">'+t+' →</button>').join('')+'<button id="sun">'+['Local time • switch to day','Day • switch to night','Night • use clock'][phase]+'</button><button id="pause">'+(paused?'Resume':'Pause')+' ambient motion</button><p>Tap a building to walk there. On a keyboard, use WASD or the arrows and press E by a door. Press M for this menu.</p>';
+ $('article').innerHTML='<small>Harbour Town</small><h2>Town guide</h2>'+[[1,'About Harris'],...projects.map((p,i)=>[20+i,p[0]]),[9,'Experience'],[10,'Education'],[11,'Contact'],[3,'Forma • in progress']].map(([n,t])=>'<button data-page="'+n+'">'+t+' →</button>').join('')+'<button id="sun">'+['Local time • switch to day','Day • switch to night','Night • use clock'][phase]+'</button><button id="pause">'+(paused?'Resume':'Pause')+' ambient motion</button><p>Tap a building to walk there. On a keyboard, use WASD or the arrows and press E by a door. Press M for this menu.</p>';
  $('#sun').onclick=()=>{phase=(phase+1)%3;dialog.close()};$('#pause').onclick=()=>{paused=!paused;dialog.close()};dialog.showModal();dialog.scrollTop=0
 }
 function catPanel(){stop();if(found.size===3){reward();return}
