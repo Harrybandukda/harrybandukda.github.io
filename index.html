@@ -2,15 +2,12 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ede7da">
-<title>Harris Bandukda — Portfolio</title>
-<meta name="description" content="Harris Bandukda's illustrated portfolio of game design, apps and web development. Explore projects, experience and education or download a résumé.">
-<link rel="stylesheet" href="book.css">
-<header><button id="home" aria-label="Cover"><b>HB</b></button><button id="menu"><i></i> Index</button><a href="assets/pdf/harrybandukda-resume.pdf" target="_blank" rel="noopener">Résumé <span>↗︎</span></a></header>
-<main aria-label="Portfolio book"><div id="volume"><div id="base"></div><div id="turn"></div></div></main>
-<footer><button id="prev" aria-label="Previous page">←</button><div><button id="nextLabel">Open book</button><div id="progress"></div></div><button id="next" aria-label="Next page">→</button></footer>
-<div id="notice" aria-live="polite"></div>
-<dialog><button id="closeMenu" aria-label="Close index">×</button><h2>Index</h2><nav></nav></dialog>
-<noscript>Harris Bandukda · <a href="mailto:harrisbandukda@gmail.com">Email me</a> · Enable JavaScript to explore the book.</noscript>
-<script src="book.js"></script>
+<title>Harris Bandukda | Developer’s Room</title>
+<meta name="description" content="Explore Harris Bandukda’s games, apps, software projects, education and experience in an interactive studio.">
+<link rel="stylesheet" href="room.css">
+<header><b>HB<span>.</span></b><div class="tools"><button id="motion" aria-label="Pause animation">Ⅱ</button><button id="light" aria-label="Switch to day">☀︎</button><a href="assets/pdf/harrybandukda-resume.pdf" target="_blank">Résumé ⟶</a></div></header>
+<main><div id="intro"><small>INTERACTIVE PORTFOLIO</small><h1>Harris <br>Bandukda<span>.</span></h1><p>Game design　/　Apps　/　Web</p><button id="about">About me　⟶</button></div><div id="scene"><canvas aria-hidden="true"></canvas><div id="points"></div><p id="loading">Opening the studio…</p></div></main>
+<nav aria-label="Portfolio sections"></nav>
+<dialog><button id="exit" aria-label="Close">×</button><article></article></dialog>
+<script src="data.js"></script><script src="ui.js"></script><script src="studio.js"></script>
 </html>
