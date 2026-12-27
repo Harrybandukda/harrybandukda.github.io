@@ -1,18 +1,21 @@
 const dialog=$('dialog');
 function openPanel(n){
+ if(n>=20){
+ $('article').innerHTML=card(n-20,true);if(!dialog.open)dialog.showModal();dialog.scrollTop=0;return
+ }
  const [,label,title,body,img]=chapters[n];
- $('article').innerHTML=n?`<small>${label}</small><h2>${title}</h2>${img?`<img alt="${title}" src="assets/images/${img}.png">`:''}${body}${n>=4&&n<=8?'<button data-page="0">← All projects</button>':n===3?'<button data-page="5">Explore Flavourly →</button>':''}`:`<small>SELECTED WORK</small><h2>Projects</h2>${chapters.slice(2,9).map(([name],i)=>`<button data-page="${i+2}">${i===0?'Brassbolt Express':i===1?'Forma':name}　⟶</button>`).join('')}`;
+ $('article').innerHTML=n?`<small>${label}</small><h2>${title}</h2>${img?`<img alt="${title}" src="assets/images/${img}.png">`:''}${body}${n>=4&&n<=8?'<button data-page="0">← All projects</button>':n===3?'<button data-page="22">Explore Flavourly →</button>':''}`:`<small>SELECTED WORK</small><h2>Projects</h2>${chapters.slice(2,9).map(([name],i)=>`<button data-page="${i+2}">${i===0?'Brassbolt Express':i===1?'Forma':name}　⟶</button>`).join('')}`;
  stop();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 }
 $('article').onclick=e=>{if(e.target.dataset.page)openPanel(+e.target.dataset.page)};
 $('#exit').onclick=()=>dialog.close();
 const places=[
- [148,148,'ARCADE',2,'#d44855','#ff7956','#953348'],
- [300,148,'PROJECTS',0,'#3076a9','#60bbd5','#384a81'],
- [452,148,'APPS',3,'#2b9c85','#75d990','#266176'],
- [148,284,'EDUCATION',10,'#965295','#dc86a9','#613e7d'],
- [300,284,'EXPERIENCE',9,'#d56d38','#ffb348','#96423c'],
- [452,284,'CONTACT',11,'#db4851','#ff8464','#8e3350']
+ [148,148,'HARBOUR',2,'#d44855','#ff7956','#953348'],
+ [300,148,'KOME',0,'#3076a9','#60bbd5','#384a81'],
+ [452,148,'FLAVOURLY',3,'#2b9c85','#75d990','#266176'],
+ [148,284,'TRAVELO',10,'#965295','#dc86a9','#613e7d'],
+ [300,284,'STAFF',9,'#d56d38','#ffb348','#96423c'],
+ [452,284,'MISSIONS',11,'#db4851','#ff8464','#8e3350']
 ];
 const screen=$('#map'),ctx=screen.getContext('2d',{alpha:false}),land=document.createElement('canvas');
 land.width=640;land.height=440;
@@ -141,7 +144,7 @@ function build(){
  for(let j=0;j<12;j++){let y=322+j*6;frame(278,y,85,7,'#d58a50','#844435');r(280,y+1,81,1,'#ffcd83')}
  for(let x of [277,359])for(let y of [330,358,387]){frame(x,y,7,11,'#915139');frame(x-1,y-2,9,6,'#ecb265')}
 }
-let x=300,y=174,face=1,moving=false,path=[],goal=null,keys=new Set(),wide=false,viewX=0,viewY=0,W,H,time=0,steps=0,found=new Set(),near=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,night=false;
+let x=300,y=174,face=1,moving=false,path=[],goal=null,keys=new Set(),wide=false,viewX=0,viewY=0,W,H,time=0,steps=0,found=new Set(),near=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(a,b,c)=>Math.min(c,Math.max(b,a));
 const free=(u,v)=> (u>=77&&u<=523&&v>=69&&v<=327&&!places.some(([a,b])=>Math.abs(a-u)<48&&v>b-54&&v<b+3)&&!([218,376].some(a=>Math.abs(u-a)<5)&&[159,275].some(b=>Math.abs(v-b)<6))&&!(v>196&&v<212&&[105,255,405].some(a=>u>a-4&&u<a+85))&&!([226,370].some(a=>Math.abs(a-u)<10)&&v>120&&v<138))||(u>284&&u<357&&v>=320&&v<=389);
 function walk(u,v,destination){
@@ -159,8 +162,8 @@ function walk(u,v,destination){
 function arrive(){
  let q=goal;goal=null;
  if(!q)return;
- if(q.length===3){found.add(q);$('#cats span').textContent=found.size+'/3';if(found.size===3)catPanel()}
- else openPanel(q[3])
+ if(q.length===3){found.add(q);$('#cats span').textContent=found.size+'/3';if(found.size===3)finale()}
+ else openPanel(20+places.indexOf(q))
 }
 function size(){
  const scale=wide?Math.min(innerWidth/566,innerHeight/500):Math.min(innerWidth<680?innerWidth/291:innerWidth/540,innerHeight/(innerWidth>innerHeight?450:487));
@@ -169,25 +172,25 @@ function size(){
 }
 function hit(e){
  let u=e.clientX*W/innerWidth+viewX,v=e.clientY*H/innerHeight+viewY;
- let p=cats.find(([a,b])=>Math.hypot(a-u,b-5-v)<14)||places.find(([a,b])=>Math.abs(a-u)<53&&v>b-79&&v<b+6);
+ let p=cats.find(([a,b])=>Math.hypot(a-u,b-5-v)<14)||places.find(([a,b])=>Math.abs(a-u)<53&&v>b-79&&v<b+12);
  return {p,u,v}
 }
-screen.onclick=e=>{let {p,u,v}=hit(e);if(p){if(wide)wide=false,size();walk(p[0],p[1]+(p.length===3?2:9),p)}else walk(u,v,null)};
+screen.onclick=e=>{if(celebrate)return;let {p,u,v}=hit(e);if(p){if(paused){goal=p;arrive();return}if(wide)wide=false,size();walk(p[0],p[1]+(p.length===3?2:9),p)}else walk(u,v,null)};
 screen.onpointermove=e=>screen.style.cursor=hit(e).p?'pointer':'crosshair';
 function interact(){if(near){goal=near;arrive()}else menu()}
 function menu(){stop();
- $('article').innerHTML='<small>Harbour Town</small><h2>Town guide</h2>'+[[1,'About Harris'],...places.map(p=>[p[3],p[2]])].map(([n,t])=>'<button data-page="'+n+'">'+t+' →</button>').join('')+'<button id="sun">'+(night?'Morning':'Sunset')+'</button><button id="pause">'+(paused?'Resume':'Pause')+' ambient motion</button><p>Tap a building to walk there. On a keyboard, use WASD or the arrows and press E by a door. Press M for this menu.</p>';
- $('#sun').onclick=()=>{night=!night;dialog.close()};$('#pause').onclick=()=>{paused=!paused;dialog.close()};dialog.showModal();dialog.scrollTop=0
+ $('article').innerHTML='<small>Harbour Town</small><h2>Town guide</h2>'+[[1,'About Harris'],...projects.map((p,i)=>[20+i,p[0]]),[9,'Experience'],[10,'Education'],[11,'Contact'],[2,'Brassbolt Express • in progress'],[3,'Forma • in progress'],[8,'TenUp • client work']].map(([n,t])=>'<button data-page="'+n+'">'+t+' →</button>').join('')+'<button id="sun">'+['Clock • switch to day','Day • switch to night','Night • use clock'][phase]+'</button><button id="pause">'+(paused?'Resume':'Pause')+' ambient motion</button><p>Tap a building to walk there. On a keyboard, use WASD or the arrows and press E by a door. Press M for this menu.</p>';
+ $('#sun').onclick=()=>{phase=(phase+1)%3;dialog.close()};$('#pause').onclick=()=>{paused=!paused;dialog.close()};dialog.showModal();dialog.scrollTop=0
 }
-function catPanel(){stop();
- $('article').innerHTML='<small>Side quest • '+found.size+'/3</small><h2>'+(found.size===3?'Harbour cat club':'Find the cats')+'</h2><p>'+(found.size===3?'All three accounted for! The dock cat has decided to follow you around town.':'Three cats are hiding in plain sight. Tap each one or walk up and press E. Look near the west path, the post office and the pier.')+'</p>';dialog.showModal()
+function catPanel(){stop();if(found.size===3){reward();return}
+ $('article').innerHTML='<small>Side quest • '+found.size+'/3</small><h2>'+(found.size===3?'Harbour cat club':'Find the cats')+'</h2><p>'+(found.size===3?'All three accounted for! The dock cat has decided to follow you around town.':'Three cats are hiding in plain sight. Tap each one or walk up and press E. Look near the west path, Mission Explorer and the pier.')+'</p>';dialog.showModal()
 }
 $('#menu').onclick=menu;$('#profile').onclick=()=>openPanel(1);$('#cats').onclick=catPanel;$('#hint').onclick=interact;$('#zoom').onclick=()=>{wide=!wide;size()};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 function stop(){keys.clear();path=[];goal=null;moving=false}
 dialog.addEventListener('beforetoggle',stop);window.onblur=stop;
 window.onkeydown=e=>{
- if(dialog.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(celebrate||dialog.open||e.ctrlKey||e.altKey||e.metaKey)return;
  let k=e.key.toLowerCase();if(k==='m')menu();if(k==='e')interact();
  if(['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){e.preventDefault();path=[];goal=null;keys.add(k)}
 };window.onkeyup=e=>keys.delete(e.key.toLowerCase());
@@ -225,10 +228,74 @@ function passer(t){
  for(let i of [-4,1])r(u+i,v-3+(i>0?1:-1)*Math.round(Math.sin(t*10)),4,4,ink);
  sprite(u-6,v-20,['....kkkk....','..kkggggkk..','.kggggggggk.','.kgyyyyyyyk.','kggggggggggk','.kkkkkkkkkk.','..kbbhkhhk..','..kbbhkhhk..','..kbbhhhrk..','..kbkkkkk...','..kbyrrryk..','.kkkyryrykk.','.khkyyyykhk.','..kkyyyykk..','..kggggggk..','.kggggggggk.','.kkkkkkkkkk.'],{k:ink,b:'#90483d',g:'#367575',y:gold,h:'#ffc98a',r:red},flip)
 }
+let audio,master,noise,celebrate=0,phase=0;
+function soundState(){
+ if(!audio)return;
+ const on=$('#sound').getAttribute('aria-pressed')==='true'&&!document.hidden;
+ if(on)audio.resume();else audio.suspend()
+}
+$('#sound').onclick=async()=>{
+ if(!audio){
+ audio=new (window.AudioContext||window.webkitAudioContext)();
+ noise=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate);
+ const samples=noise.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ const wash=audio.createBufferSource(),filter=audio.createBiquadFilter(),lfo=audio.createOscillator(),depth=audio.createGain();
+ wash.buffer=noise;wash.loop=true;filter.type='lowpass';filter.frequency.value=830;
+ master=audio.createGain();master.gain.value=.058;lfo.frequency.value=.143;depth.gain.value=.032;
+ lfo.connect(depth).connect(master.gain);wash.connect(filter).connect(master).connect(audio.destination);wash.start();lfo.start();
+ }
+ const b=$('#sound'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sound on':'Sound off';soundState()
+};
+document.addEventListener('visibilitychange',soundState);
+function foot(){
+ if(audio?.state!=='running')return;
+ const n=audio.createBufferSource(),f=audio.createBiquadFilter(),v=audio.createGain(),t=audio.currentTime;
+ n.buffer=noise;f.frequency.value=420+Math.random()*200;v.gain.setValueAtTime(.21,t);v.gain.exponentialRampToValueAtTime(.001,t+.095);
+ n.connect(f).connect(v).connect(audio.destination);n.start(t,Math.random());n.stop(t+.1)
+}
+function dusk(){
+ if(phase)return phase===1?0:1;
+ const now=new Date(),h=now.getHours()+now.getMinutes()/60;
+ return clamp(Math.max((h-17)/2,(8-h)/2),0,1)
+}
+function ambience(){
+ for(let i=0;i<3;i++){
+ let a=(time*21+i*15)%720-50,b=82+Math.sin(time*.65+i)*6+i*5;
+ for(let d of [-1,1])for(let k=0;k<6;k++){let l=k*Math.sin(time*4+i)*.54;r(a+d*k,b+l+1,2,1,'#486577');r(a+d*k,b+l,2,1,white)}
+ }
+ let shade=dusk();if(!shade)return;
+ g.globalAlpha=shade*.56;r(viewX,viewY,W,H,'#14154a');g.globalAlpha=shade;
+ for(let [a,b] of places){
+ for(let i of [-35,22]){r(a+i,b-25,14,14,'#ffc455');r(a+i+6,b-25,2,14,'#784233');r(a+i,b-19,14,2,'#874336');r(a+i+1,b-24,4,4,cream)}
+ r(a-7,b-20,14,9,'#ffbb59');r(a-1,b-20,2,9,ink)
+ }
+ for(let a of [218,376])for(let b of [159,275]){oval(a,b-24,15,15,'#ffe16c24');oval(a,b-24,9,9,'#ffdf5631');r(a-4,b-28,9,8,'#fff794')}
+ g.globalAlpha=1
+}
+function finale(){
+ stop();if(paused){reward();return}celebrate=performance.now()
+}
+function reward(){
+ celebrate=0;stop();$('article').innerHTML='<small>Harbour cat club • 3/3</small><h2>All cats home!</h2><p>The dock cat is following you. Thanks for exploring my work.</p><a href="mailto:harrisbandukda@gmail.com?subject=Developer%20opportunity">Hire me</a><a href="work.html">See my work</a>';dialog.showModal();dialog.scrollTop=0
+}
+function fireworks(ms){
+ const t=(ms-celebrate)/1000;if(t>3.1||paused){reward();return}
+ r(viewX,viewY,W,H,'#1510399c');
+ for(let j=0;j<5;j++){
+ const age=t-j*.42;if(age<0||age>1.3)continue;
+ const u=viewX+W*[.32,.68,.48,.22,.75][j],v=viewY+H*(.27+j%3*.11);
+ if(age<.26){r(u,v+110-age*420,2,8,cream);continue}
+ for(let k=0;k<26;k++){
+ let a=k*6.283/26,rad=Math.sqrt(age-.26)*(k%2?48:32);
+ r(u+rad*Math.cos(a),v+rad*Math.sin(a)+age*age*10,2,2,[gold,white,'#80ffc4','#ff9275'][j%4])
+ }}
+}
+
 function loop(ms){
- requestAnimationFrame(loop);if(document.hidden||dialog.open||ms-last<(moving||path.length||keys.size?15:48))return;
+ requestAnimationFrame(loop);if(document.hidden||dialog.open||ms-last<(moving||path.length||keys.size?15:paused?180:48))return;
  let dt=Math.min(.05,(ms-last)/1000);last=ms;
- if(!paused)time+=dt;move(dt);
+ if(!paused)time+=dt;
+ const oldStep=Math.floor(steps/13);if(!celebrate)move(dt);if(Math.floor(steps/13)!==oldStep)foot();
  viewX=Math.round((W>=530?300:clamp(x,35+W/2,565-W/2))-W/2);
  viewY=Math.round((H>=370?200:clamp(y,5+H/2,402-H/2))-H/2);
  g=ctx;g.setTransform(1,0,0,1,-viewX,-viewY);
@@ -238,7 +305,13 @@ function loop(ms){
  if(a>48&&a<551&&b>8&&b<351)continue;
  r(a+Math.sin(i+time)*3,b,6+i%9,1,i%3?'#7be3d5':'#188aa8');r(a+3,b+2,4,1,'#62cdc9')}
  g.drawImage(land,0,0);train(time);
- boat(407+Math.sin(time*.4)*14,388+Math.sin(time*2)*2);
+ boat(444+Math.sin(time*.19)*56,388+Math.sin(time*2)*2);
+ boat(169+Math.sin(time*.13)*59,381+Math.sin(time*1.7)*2);
+ for(let i=0;i<36;i++){let a=51+i*14;r(a,353+Math.sin(time*2+i)*2,8,1,'#adf2de')}
+ for(let j=0;j<6;j++){
+ const [a,b]=places[j];g.save();g.translate(a+25,b+9);g.scale(.78,.78);
+ hero(0,0,-1,0);r(-6,-23,12,4,places[j][5]);r(-8,-20,15,2,places[j][4]);g.restore()
+ }
  for(let [a,b] of places){
  for(let i=0;i<3;i++){let f=(time*8+i*7+a)%21;oval(a+31+Math.sin(f/5)*3,b-74-f,2+Math.floor(f/7),2,'#ffffe399')}
  }
@@ -250,9 +323,10 @@ function loop(ms){
  hero(Math.round(x),Math.round(y),face,moving?Math.floor(steps/5)%4:0);
  if(!moving){let h=y-32+Math.sin(time*3)*1.5;for(let i=0;i<5;i++){r(x-5+i,h+i,11-i*2,1,ink);if(i>0&&i<4)r(x-4+i,h+i,9-i*2,1,gold)}}
  near=cats.find(c=>!found.has(c)&&Math.hypot(x-c[0],y-c[1])<17)||places.find(([a,b])=>Math.abs(x-a)<24&&y>=b&&y<b+23);
- if(night){r(viewX,viewY,W,H,'#72325a59');for(let [a,b] of places)for(let i of [-35,22])r(a+i,b-25,14,14,'#ffd564bb')}
+ ambience();if(celebrate)fireworks(ms);
  const hint=near?(near.length===3?'Pet cat':'Enter '+near[2]):(innerWidth<750?'Tap a building':'Click a building  •  WASD to walk');
  if(hint!==prevHint){$('#hint').textContent=hint;prevHint=hint}
 }
 g=$('#face').getContext('2d');hero(12,26,1,0);g=$('#kitty').getContext('2d');cat(10,15,gold);
-window.onresize=size;size();build();document.fonts.load('8px pixel').then(build);requestAnimationFrame(loop);
+window.onresize=size;size();build();document.fonts.load('8px pixel').then(build).catch(()=>{}).finally(()=>requestAnimationFrame(()=>{$('#loading')?.remove();performance.mark('harbour-ready')}));
+requestAnimationFrame(loop);

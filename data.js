@@ -18,9 +18,31 @@ const chapters=[
  <h3>Fusion BPO · Customer Service Agent</h3><p>Oct 2019 – Sep 2022<br>I resolved product and service issues, collected feedback and helped retain customers.</p>
  <h3>TenUp · Junior dApp Developer</h3><p>Oct 2019 – Apr 2020<br>Six-month contract building smart contracts and improving decentralized app interfaces.</p>
  <h3>Adonis Griffintown · Cashier</h3><p>Mar 2017 – Sep 2019<br>I helped customers, enrolled loyalty members and used just-in-time stocking to manage shortages.</p>`],
- ['Education','Studies & honours','Education',`<h3>George Brown College · 2021–2025</h3><p>Computer Programming and Analysis</p>
+ ['Education','Studies & honours','Education',`<h3>George Brown College · 2021–2025</h3><p>Ontario College Advanced Diploma in Computer Programming and Analysis</p>
  <p>My coursework included a Python expense tracker, a PHP and MySQL learning platform, an ASP.NET MVC project manager, a Java flight management tool and a Windows Forms point-of-sale system. I also built a Java board game with an AI opponent.</p>
- <h3>Dean’s Honour List</h3>${['Winter 2023','Winter 2024','Fall 2024'].map((t,i)=>link(pdf+'deans-'+(2023+i)+'.pdf',t)).join('')}
+ <h3>Dean’s Honour List</h3><p>Winter 2023, Winter 2024 and Fall 2024</p>
  <h3>Concordia University · 2017–2020</h3><p>Commerce studies in accounting and marketing. I explored sales, communication and financial management before switching to programming.</p>`],
  ['Contact','Contact','Let’s work together.',`<p>Have a project in mind or a role you’d like to discuss? Send me a note.</p>${link('mailto:harrisbandukda@gmail.com','harrisbandukda@gmail.com')}<h3>Documents</h3>${link(pdf+'harrybandukda-resume.pdf','Résumé')}${link(pdf+'harrybandukda-coverletter.pdf','Cover letter')}<h3>Elsewhere</h3>${link(git,'GitHub')}${link('https://www.instagram.com/harrybandukda','Instagram')}<p>North York, Ontario · Canada</p>`]
 ];
+const mail='mailto:harrisbandukda@gmail.com';
+const projects=[
+ ['Harbour Town','harrybandukda.github.io','harbour.png','Game designer and developer','JavaScript, Canvas 2D, Web Audio','A portfolio needs to reward exploration while giving busy readers a shortcut.','I drew the town in code, built tap-to-walk pathfinding and connected six shops to a one-page portfolio.','Finn','I run the arcade. This whole town is the game.','Find my three cats and watch the sky.','index.html'],
+ ['KOME','KOME-Meal-Planning-App','assets/images/kome.png','Capstone team · Recommendation system','React, Next.js, Node.js, Express, PostgreSQL','A meal planner has to respect dietary restrictions before suggesting dinner.','I worked on recommendations that account for dietary restrictions. The team connected recipe discovery to a seven-day calendar and a shopping list.','Mina','I cook for the crew at the pier.','Tell me what to leave out and I’ll narrow the menu.'],
+ ['Flavourly','Android-Recipe-App','assets/images/Flavorly.png','Android development · Group project','Java, Android, Retrofit, Spoonacular API','Finding a recipe often means switching between search results, nutrition labels and instructions.','I worked on the Android recipe discovery flow, from a filtered search to ingredients, nutrition and preparation steps.','Pip','I keep recipes in my pocket.','Search the pantry and pick something to cook.'],
+ ['Travelo','Travelo-App','assets/images/Travelo App.png','Web development · Team project','C#, ASP.NET Core MVC, Entity Framework Core, SQL Server','Planning a trip can scatter flights, cars and hotel reservations across different sites.','I helped build a shared booking interface with search and filters for all three categories.','Sal','I sell tickets at the old clock tower.','Choose a flight, a room or a car for the next stop.'],
+ ['Employee Management System','Employee-Management-System','assets/images/Emp-management-system.png','Full-stack developer','React, Material UI, Express, MongoDB, Docker','A growing directory needs consistent records that staff can find and edit.','I built a searchable directory with authentication, create and edit forms, deletion and schema validation. Docker Compose starts the application and database together.','Jo','I keep track of everyone on shift.','Try changing a job title in my sample directory.'],
+ ['SpaceX Mission Explorer','SpaceX-Mission-Explorer','missions.png','Frontend developer','Angular, TypeScript, Angular Material, SpaceX API','Scrolling through a launch archive is slow when you only remember a rocket or a year.','I built a dashboard with year filters, search by mission or rocket, and a details view for each launch.','Nova','I watch launches from the last house on the quay.','Pick a year to browse the mission archive.','https://101451857-lab-test2-comp3133.vercel.app/']
+];
+function card(i,resident=false){
+ const [title,repo,img,role,tech,problem,result,name,line1,line2,url]=projects[i];
+ return (resident?'<div class="speech"><small>'+name+' • Harbour Town</small>'+line1+'<br>'+line2+'</div>':'')+'<h2>'+title+'</h2><img loading="lazy" src="'+img+'" alt="'+title+' interface"><p><strong>'+role+'</strong></p><p>'+problem+' '+result+'</p><p class="tech">'+tech+'</p>'+(url?link(url,i===0?'Play live':'Live demo'):'<button data-demo="'+i+'">Try a sample demo</button>')+link(git+repo,'Code')+'<div class="sandbox"></div>';
+}
+document.addEventListener('click',e=>{
+ const i=Number(e.target.dataset.demo);if(!i)return;
+ const box=e.target.parentElement.querySelector('.sandbox');
+ if(box.innerHTML){box.replaceChildren();return}
+ const choices=[[],['All meals','Vegetarian','Dairy-free'],['All recipes','Tomato','Lemon'],['Flight','Hotel','Car'],['Developer','Designer','Team lead']][i];
+ const values=[[],['Paneer bowl · Chicken wrap · Lentil soup','Paneer bowl · Lentil soup','Chicken wrap · Lentil soup'],['Tomato pasta · Lemon rice','Tomato pasta — tomatoes, basil and pasta. Simmer the tomatoes, then toss with pasta and basil.','Lemon rice — lemon, rice and parsley. Fold zest and parsley into warm rice.'],['Toronto → Montréal · 08:30 · $145','Old Port Inn · 1 night · $120','Compact · 1 day · $49'],choices][i];
+ box.innerHTML='<small>Interactive sample · Fictional data</small><label>'+['','Diet','Ingredient','Booking type','Edit Sam’s role'][i]+' <select>'+choices.map(x=>'<option>'+x+'</option>').join('')+'</select></label><p aria-live="polite"></p>';
+ const input=box.querySelector('select');input.onchange=()=>box.querySelector('p').textContent=(i===4?'Sam Patel · ':'')+values[input.selectedIndex];input.onchange();input.focus();box.scrollIntoView({block:'nearest'})
+});

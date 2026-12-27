@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harris Bandukda | Full-stack developer</title>
+<meta property="og:image" content="https://harrybandukda.github.io/preview.png">
+<style>
+body{margin:auto;max-width:1040px;padding:4vw;background:#fffaef;color:#182c35;font:16px/1.55 system-ui}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(38px,6vw,74px);margin:35px 0 8px}h2{font-size:28px;margin-top:0}
+a,button{color:#005e61;font:bold 15px system-ui;display:inline-block;padding:9px 12px 9px 0;background:none;border:none;text-decoration:underline;cursor:pointer}
+section{margin:32px 0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+article{border-top:3px solid;padding:22px 0}img{width:100%;aspect-ratio:1.88;object-fit:contain;background:#eee8dc}
+small,.tech{color:#52504a;font-size:14px}small{display:block;font-weight:700}select{padding:6px}strong{color:#854025}
+</style>
+<a href="index.html">← Play Harbour Town</a>
+<h1>Harris Bandukda</h1><h2>Full-stack developer</h2>
+<p>I build web applications, Android interfaces and browser games. My work connects React interfaces to APIs and databases, with a focus on how people search, choose and get things done.</p>
+<a href="assets/pdf/harrybandukda-resume.pdf">Download résumé</a><a href="mailto:harrisbandukda@gmail.com">harrisbandukda@gmail.com</a><a href="https://github.com/Harrybandukda">GitHub</a>
+<section id="work"></section><section id="history"></section>
+<script src="data.js"></script><script>
+$('#work').innerHTML=[1,0,4,5,2,3].map(i=>'<article id="'+projects[i][1]+'">'+card(i)+'</article>').join('');
+$('#history').innerHTML=[9,10].map(i=>'<article><h2>'+chapters[i][2]+'</h2>'+chapters[i][3]+'</article>').join('');
+</script></html>
