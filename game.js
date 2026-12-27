@@ -3,8 +3,8 @@ function openPanel(n){
  if(n>=20){
  $('article').innerHTML=card(n-20,true);if(!dialog.open)dialog.showModal();dialog.scrollTop=0;return
  }
- const [,label,title,body,img]=chapters[n];
- $('article').innerHTML=n?`<small>${label}</small><h2>${title}</h2>${img?`<img alt="${title}" src="assets/images/${img}.png">`:''}${body}${n>=4&&n<=8?'<button data-page="0">← All projects</button>':n===3?'<button data-page="22">Explore Flavourly →</button>':''}`:`<small>SELECTED WORK</small><h2>Projects</h2>${chapters.slice(2,9).map(([name],i)=>`<button data-page="${i+2}">${i===0?'Brassbolt Express':i===1?'Forma':name}　⟶</button>`).join('')}`;
+ const [,label,title,body]=chapters[n];
+ $('article').innerHTML='<small>'+label+'</small><h2>'+title+'</h2>'+body;
  stop();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 }
 $('article').onclick=e=>{if(e.target.dataset.page)openPanel(+e.target.dataset.page)};
@@ -56,6 +56,8 @@ function fence(x,y,n){
  for(let i=0;i<=n;i++){frame(x+i*10-2,y-13,6,15,'#e9a967');r(x+i*10-1,y-12,4,4,cream)}
 }
 function flower(x,y){r(x,y,1,4,dark);r(x-2,y+2,2,1,dark);r(x-1,y-1,3,3,pick([red,white,'#fd7bad',gold]));r(x,y,1,1,cream)}
+// Keep daylight panes and evening lights within the same window frames.
+const officeRows=[[-66,12],[-53,10],[-30,12],[-15,12]];
 function house([x,y,title,id,mid,hi,lo]){
  g.save();g.translate(x,y);
  oval(2,-1,55,6,'#619c5b');
@@ -90,10 +92,10 @@ if(id!==9){
   frame(-43,-72,87,74,'#425370',ink,2);
   frame(-46,-75,93,6,'#b1ced5',ink);
   frame(-29,-81,21,7,'#91a4b0');for(let i=-26;i<-10;i+=3)r(i,-79,1,3,ink);
-  for(let j of [-66,-51,-30,-15]){
+  for(let [j,h] of officeRows){
    for(let i=-38;i<40;i+=13){
     if(j>-40&&Math.abs(i+5)<13)continue;
-    frame(i,j,11,12,'#5faeca');r(i+1,j+1,9,2,'#baf5f5');r(i+2,j+4,2,5,'#87d8dd')
+    frame(i,j,11,h,'#5faeca');r(i+1,j+1,9,2,'#baf5f5');r(i+2,j+4,2,5,'#87d8dd')
    }
   }
   frame(-45,-39,91,7,'#a8bfce');frame(-25,-47,51,17,ink,cream,2);label(0,-36,'OFFICE');
@@ -186,8 +188,8 @@ function arrive(){
   const school=q[3]===10;
   openPanel(q[3]);
   $('article').insertAdjacentHTML('afterbegin',school?'<small>School</small>':'<small>Office</small>');
-  $('article').insertAdjacentHTML('beforeend',school?'<button data-page="23">Student project · Travelo →</button>':'<button data-page="24">Related project · Employee Management System →</button>')
- }else openPanel(20+places.indexOf(q))
+  $('article').insertAdjacentHTML('beforeend',school?'<button data-page="21">Capstone · KOME →</button>':'<button data-page="11">Contact Harris →</button>')
+ }else openPanel(20+(q[3]===11?3:places.indexOf(q)))
 }
 function size(){
  const scale=wide?Math.min(innerWidth/566,innerHeight/500):Math.min(innerWidth<680?innerWidth/291:innerWidth/540,innerHeight/(innerWidth>innerHeight?450:487));
@@ -203,7 +205,7 @@ screen.onclick=e=>{if(celebrate)return;let {p,u,v}=hit(e);if(p){if(paused){goal=
 screen.onpointermove=e=>screen.style.cursor=hit(e).p?'pointer':'crosshair';
 function interact(){if(near){goal=near;arrive()}else menu()}
 function menu(){stop();
- $('article').innerHTML='<small>Harbour Town</small><h2>Town guide</h2>'+[[1,'About Harris'],...projects.map((p,i)=>[20+i,p[0]]),[9,'Experience'],[10,'Education'],[11,'Contact'],[2,'Brassbolt Express • in progress'],[3,'Forma • in progress'],[8,'TenUp • client work']].map(([n,t])=>'<button data-page="'+n+'">'+t+' →</button>').join('')+'<button id="sun">'+['Clock • switch to day','Day • switch to night','Night • use clock'][phase]+'</button><button id="pause">'+(paused?'Resume':'Pause')+' ambient motion</button><p>Tap a building to walk there. On a keyboard, use WASD or the arrows and press E by a door. Press M for this menu.</p>';
+ $('article').innerHTML='<small>Harbour Town</small><h2>Town guide</h2>'+[[1,'About Harris'],...projects.map((p,i)=>[20+i,p[0]]),[9,'Experience'],[10,'Education'],[11,'Contact'],[2,'Brassbolt Express • in progress'],[3,'Forma • in progress']].map(([n,t])=>'<button data-page="'+n+'">'+t+' →</button>').join('')+'<button id="sun">'+['Local time • switch to day','Day • switch to night','Night • use clock'][phase]+'</button><button id="pause">'+(paused?'Resume':'Pause')+' ambient motion</button><p>Tap a building to walk there. On a keyboard, use WASD or the arrows and press E by a door. Press M for this menu.</p>';
  $('#sun').onclick=()=>{phase=(phase+1)%3;dialog.close()};$('#pause').onclick=()=>{paused=!paused;dialog.close()};dialog.showModal();dialog.scrollTop=0
 }
 function catPanel(){stop();if(found.size===3){reward();return}
@@ -305,7 +307,7 @@ function ambience(){
  let shade=dusk();if(!shade)return;
  g.globalAlpha=shade*.56;r(viewX,viewY,W,H,'#14154a');g.globalAlpha=shade;
  for(let [a,b] of places){
- if(a===300&&b===284){for(let j of [-65,-50])for(let k of [-37,-11,2,28])r(a+k,b+j,9,10,gold);continue}for(let i of [-35,22]){r(a+i,b-25,14,14,'#ffc455');r(a+i+6,b-25,2,14,'#784233');r(a+i,b-19,14,2,'#874336');r(a+i+1,b-24,4,4,cream)}
+ if(a===300&&b===284){for(let [j,h] of officeRows.slice(0,2))for(let k of [-37,-11,2,28])r(a+k,b+j+1,9,Math.abs(k+4)<25?Math.min(h-2,-48-j):h-2,gold);label(a,b-36,'OFFICE',cream);continue}for(let i of [-35,22]){r(a+i,b-25,14,14,'#ffc455');r(a+i+6,b-25,2,14,'#784233');r(a+i,b-19,14,2,'#874336');r(a+i+1,b-24,4,4,cream)}
  r(a-7,b-20,14,9,'#ffbb59');r(a-1,b-20,2,9,ink)
  }
  for(let a of [218,376])for(let b of [159,275]){oval(a,b-24,15,15,'#ffe16c24');oval(a,b-24,9,9,'#ffdf5631');r(a-4,b-28,9,8,'#fff794')}
@@ -315,7 +317,7 @@ function finale(){
  stop();if(paused){reward();return}celebrate=performance.now()
 }
 function reward(){
- celebrate=0;stop();$('article').innerHTML='<small>Harbour cat club • 3/3</small><h2>All cats home!</h2><p>The dock cat is following you. Thanks for exploring my work.</p><a href="mailto:harrisbandukda@gmail.com?subject=Developer%20opportunity">Hire me</a><a href="work.html">See my work</a>';dialog.showModal();dialog.scrollTop=0
+ celebrate=0;stop();$('article').innerHTML='<small>Harbour cat club • 3/3</small><h2>All cats home!</h2><p>The dock cat has joined you for the walk back. Interested in how I built the town?</p><a href="mailto:harrisbandukda@gmail.com?subject=Developer%20opportunity">Hire me</a><a href="work.html">See my work</a>';dialog.showModal();dialog.scrollTop=0
 }
 function fireworks(ms){
  const t=(ms-celebrate)/1000;if(t>3.1||paused){reward();return}

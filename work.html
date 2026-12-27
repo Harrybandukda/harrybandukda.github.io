@@ -8,13 +8,17 @@ a,button{color:#005e61;font:bold 15px system-ui;display:inline-block;padding:9px
 section{margin:32px 0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
 article{border-top:3px solid;padding:22px 0}img{width:100%;aspect-ratio:1.88;object-fit:contain;background:#eee8dc}
 small,.tech{color:#52504a;font-size:14px}small{display:block;font-weight:700}select{padding:6px}strong{color:#854025}
-</style>
+.division{margin-top:52px;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#005e61}#intro{font-size:20px;max-width:800px}body>p{max-width:780px}article p{max-width:60ch}</style>
 <a href="index.html">← Play Harbour Town</a>
 <h1>Harris Bandukda</h1><h2>Full-stack developer</h2>
-<p>I build web applications, Android interfaces and browser games. My work connects React interfaces to APIs and databases, with a focus on how people search, choose and get things done.</p>
+<p id="intro"></p>
+<p>I also lead a customer support team at Fusion BPO. That experience shapes how I design software, especially what people see when a search returns nothing or a form needs a correction.</p>
 <a href="assets/pdf/harrybandukda-resume.pdf">Download résumé</a><a href="mailto:harrisbandukda@gmail.com">harrisbandukda@gmail.com</a><a href="https://github.com/Harrybandukda">GitHub</a>
-<section id="work"></section><section id="history"></section>
+<h2 class="division">Selected work</h2><section id="work"></section><h2 class="division">In development</h2><section id="studio"></section><section id="history"></section>
+<footer><a href="mailto:harrisbandukda@gmail.com">Discuss a role</a><a href="assets/pdf/harrybandukda-coverletter.pdf">Cover letter</a></footer>
 <script src="data.js"></script><script>
-$('#work').innerHTML=[1,0,4,5,2,3].map(i=>'<article id="'+projects[i][1]+'">'+card(i)+'</article>').join('');
+$('#work').innerHTML=[1,0,2,3].map(i=>'<article id="'+projects[i][1]+'">'+card(i)+'</article>').join('');
+$('#intro').textContent=intro;
+$('#studio').innerHTML=[2,3].map(i=>'<article><small>'+chapters[i][1]+'</small><h2>'+chapters[i][2]+'</h2>'+chapters[i][3]+'</article>').join('');
 $('#history').innerHTML=[9,10].map(i=>'<article><h2>'+chapters[i][2]+'</h2>'+chapters[i][3]+'</article>').join('');
 </script></html>
