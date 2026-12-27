@@ -306,8 +306,9 @@ function ambience(){
  }
  let shade=dusk();if(!shade)return;
  g.globalAlpha=shade*.56;r(viewX,viewY,W,H,'#14154a');g.globalAlpha=shade;
- for(let [a,b] of places){
- if(a===300&&b===284){for(let [j,h] of officeRows.slice(0,2))for(let k of [-37,-11,2,28])r(a+k,b+j+1,9,Math.abs(k+4)<25?Math.min(h-2,-48-j):h-2,gold);label(a,b-36,'OFFICE',cream);continue}for(let i of [-35,22]){r(a+i,b-25,14,14,'#ffc455');r(a+i+6,b-25,2,14,'#784233');r(a+i,b-19,14,2,'#874336');r(a+i+1,b-24,4,4,cream)}
+ for(let [a,b,title] of places){
+ label(a,b-36,title,cream);
+ if(a===300&&b===284){for(let [j,h] of officeRows.slice(0,2))for(let k of [-37,-11,2,28])r(a+k,b+j+1,9,Math.abs(k+4)<25?Math.min(h-2,-48-j):h-2,gold);continue}for(let i of [-35,22]){r(a+i,b-25,14,14,'#ffc455');r(a+i+6,b-25,2,14,'#784233');r(a+i,b-19,14,2,'#874336');r(a+i+1,b-24,4,4,cream)}
  r(a-7,b-20,14,9,'#ffbb59');r(a-1,b-20,2,9,ink)
  }
  for(let a of [218,376])for(let b of [159,275]){oval(a,b-24,15,15,'#ffe16c24');oval(a,b-24,9,9,'#ffdf5631');r(a-4,b-28,9,8,'#fff794')}
